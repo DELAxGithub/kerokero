@@ -1,0 +1,39 @@
+# kerokero
+
+> Open-source, multilingual speaking-practice CLI. Random topic → timed recording → Whisper transcription → LLM evaluation. Bring your own AI, content, and goals.
+
+## What this is
+
+kerokero automates the speaking-practice loop for language learners studying for IELTS, TOEFL, DELE, or any custom exam. It runs locally as a Python CLI, captures microphone audio, transcribes it with Whisper (private, on-device), and evaluates the response with an LLM (Anthropic API or CLI). MIT licensed.
+
+- Language: Python 3.11+
+- Distribution: PyPI (`pip install -e .` for development)
+- Audio: sounddevice, numpy, scipy
+- Transcription: openai-whisper (local)
+- Evaluation: Anthropic API (or `claude` CLI)
+- License: MIT
+
+Modes: `ielts-part2`, `toefl-integrated`, `business`, `shadow`, `free`, plus a research-backed `practice` mode (Structure → Lexical Priming → Production) based on Levelt's Speech Production Model.
+
+## Where to start
+
+- [README](https://github.com/DELAxGithub/kerokero/blob/main/README.md) — quick start, modes, configuration
+- [ROADMAP](https://github.com/DELAxGithub/kerokero/blob/main/ROADMAP.md) — current direction
+- [docs/](https://github.com/DELAxGithub/kerokero/tree/main/docs) — research notes (pre-task planning, etc.) and design docs
+- [profiles/](https://github.com/DELAxGithub/kerokero/tree/main/profiles) — exam profiles (IELTS Part 2, etc.)
+- [src/kerokero/](https://github.com/DELAxGithub/kerokero/tree/main/src/kerokero) — CLI source
+- [CLAUDE.md](https://github.com/DELAxGithub/kerokero/blob/main/CLAUDE.md) — project context for AI agents
+
+## Agent Usage
+
+- CLI help: `kerokero --help`
+- Run default IELTS Part 2 simulation: `kerokero`
+- Research-mode practice: `kerokero practice`
+- Configuration lives in `~/.kerokero/config.toml`
+
+## What this is NOT
+
+- Not a pronunciation scorer (use ELSA for phoneme-level coaching)
+- Not a closed mobile app — it's a Unix-style CLI you compose with your own tools
+- Not a cloud SaaS — audio and transcription stay on your machine; only evaluation calls leave the device (optional)
+- Not an end-to-end exam prep curriculum — it's the speaking-loop primitive
